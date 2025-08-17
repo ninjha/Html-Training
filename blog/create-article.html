@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="fr">
+    <head>
+        <meta charset="UTF-8">
+        <title>Mon site personnel</title>
+        <link rel="stylesheet" href="style.css">
+    </head>
+    <body>
+        <main>
+            <header>
+                <h1>BLOG</h1>
+                <p>Le blog qui sert de bloc note</p>
+            </header>
+
+            <nav>
+                <a href="index.html">Accueil</a>
+                <a href="index.html#a-propos">À propos</a>
+                <a href="index.html#articles">Articles</a>
+                <a href="create-article.html">Créer un article</a>
+                <a href="login.html">Connexion</a>
+                <a href="register.html">Inscription</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+
+            <section>
+                <h2> Création d'un article</h2>
+                <form method="post" action="#">
+                    <div class="form-group">
+                        <label for="article-title">Titre</label>
+                        <input id="article-title" name="title" type="text" placeholder="Titre de l'article" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="article-content">Contenu</label>
+                        <textarea name="content" id="article-content" placeholder="Écrivez le contenu de l'article ici" required></textarea>
+                    </div>
+
+                    <div class="actions">
+                        <button class="button" type="submit">Publier</button>
+                        <button class="button button--reset" type="reset">Annuler</button>
+                    </div>
+                    
+                </form>
+
+            </section>
+
+        </main>
+        <footer>
+            <p>&copy; 2025 Le roi Burdgonde Tous droits réservés.</p>
+        </footer>
+    </body>
+</html>

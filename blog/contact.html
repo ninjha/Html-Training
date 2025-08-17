@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="fr">
+    <head>
+        <meta charset="UTF-8">
+        <title>Mon site personnel</title>
+        <link rel="stylesheet" href="style.css">
+    </head>
+    <body>
+        <main>
+            <header>
+                <h1>BLOG</h1>
+                <p>Le blog qui sert de bloc note</p>
+            </header>
+
+            <nav>
+                <a href="index.html">Accueil</a>
+                <a href="index.html#a-propos">À propos</a>
+                <a href="index.html#articles">Articles</a>
+                <a href="create-article.html">Créer un article</a>
+                <a href="login.html">Connexion</a>
+                <a href="register.html">Inscription</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+
+            <section>
+                <h2> Contact</h2>
+                <form method="post" action="#">
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input id="email" name="email" type="email" placeholder="votre@email.com" autocomplete="email" required />
+                    </div>
+
+                    <div class="form-group">
+                        <label for="contact-object">Objet</label>
+                        <input id="contact-object" name="object" type="text" placeholder="L'objet du mail" required />
+                    </div>
+
+                    <div class="form-group">
+                        <label for="contact-content">Contenu</label>
+                        <textarea name="content" id="contact-content" placeholder="Écrivez le contenu de votre message ici" required></textarea>
+                    </div>
+
+                    <div class="actions">
+                        <button id="contact-submit" class="button" type="submit">Envoyer</button>
+                        <button id="contact-reset" class="button button--reset" type="reset">Annuler</button>
+                    </div>
+                    
+                </form>
+
+            </section>
+        </main>
+        <footer>
+            <p>&copy; 2025 Le roi Burdgonde Tous droits réservés.</p>
+        </footer>
+    </body>
+</html>

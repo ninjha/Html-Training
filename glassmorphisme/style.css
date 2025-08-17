@@ -1,0 +1,98 @@
+/* background.css */
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background:
+    radial-gradient(circle at 20% 30%, #8B8E8D, transparent 70%),
+    radial-gradient(circle at 80% 20%, #90bac2, transparent 70%),
+    radial-gradient(circle at 70% 80%, #d5b4d9, transparent 70%),
+    linear-gradient(180deg, #cf6198 0%, #a9b594 20%, #62714a 40%, #7e7a7a 100%);
+    background-color: #20283857;
+    color: #fff;
+}
+
+/* Sidebar fixe à gauche */
+:root { --sidebar-w: 150px; }
+
+.side-bar {
+    position: fixed;
+    top: 50%;
+    left: 2%;
+    transform: translateY(-50%); /* décale de la moitié de sa hauteur */
+    padding: 10px;
+    background: green;
+    border-right: 1px solid blue;
+    border-radius: 50px;
+}
+
+.side-bar a {
+    display: block;
+    color: #fff;
+    text-decoration: none;
+    margin-bottom: 15px;
+    margin-top: 15px;
+    background-color: rgb(120, 204, 138);
+    border-radius: 50px;
+    width: 40px;      /* largeur du cercle */
+    height: 40px;
+    padding: 10px;
+}
+
+.side-bar a:hover{
+    background-color: rgb(160, 35, 35);
+    box-shadow: none;
+}
+
+/* On décale tout le contenu à droite de la sidebar */
+.content {
+    margin-left: var(--sidebar-w);
+    margin-right:6%;
+    background: rgba(255,255,255,.08);
+    padding: 16px;
+    border-radius: 12px;
+    margin-bottom: 16px;
+}
+
+main{
+    display: flex;
+    flex-wrap: wrap;        /* permet le retour à la ligne */
+    gap: 20px;
+}
+
+.sub-content{
+    background: rgba(194, 24, 24, 0.648);
+    border-radius: 12px;
+    margin-bottom: 16px;
+    flex: 0 0 200px;         /* grandit/rétrécit, largeur min = 200px */
+    padding: 18px;
+    box-sizing: border-box;
+    font-size: 30px;
+    width: 200px;
+}
+
+.sub-content h2{
+    font-size: 15px;
+}
+
+/* Démo visuelle */
+header {
+    background: rgba(255,255,255,.08);
+    padding: 2px;
+    padding-left: 16px;
+    border-radius: 12px;
+    margin-bottom: 16px;
+    display: flex;
+    justify-content: space-between; /* espace max entre les 2 blocs */
+    align-items: center;             /* aligne verticalement */
+    padding: 0 20px;
+}
+
+
+footer {
+    text-align:center;
+    font-size:.9em; color:#ccc;
+    padding: 15px 0; margin-top: 40px;
+    border-top: 1px solid #ccc4;
+}

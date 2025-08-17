@@ -1,0 +1,270 @@
+
+/* === Réglages globaux === */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    margin: 20px;
+    background-color: #2e3543;
+    color:#8c94a2;
+}
+
+main {
+    padding: 0px;
+    align-items: center;
+    justify-content: center;
+    max-width: 60%;
+    margin: 20px auto;
+}
+
+.p-center {
+    text-align: center;
+    margin: 0 auto;
+}
+
+/* === Header & Navigation === */
+header{
+    padding: 20px;
+    text-align: center;
+}
+
+header h1,
+header p {
+    text-align: center;
+}
+
+nav{
+    box-shadow: 0 12px 10px -10px #141922;
+    border-radius: 8px;
+    display: inline-flex;
+    justify-content: center; /* centre horizontalement les enfants */
+    flex-wrap: wrap;
+    background-color: #1e2533;
+}
+
+nav a {
+    text-decoration: none;
+    display: block;
+    color:#8c94a2;
+    text-align: center;
+    padding: 20px;
+    transition: 0.3s;
+    background-color: #1e2533;
+    border-radius: 8px;
+}
+
+
+a:hover{
+    text-decoration: none;
+    color:#ffffff;
+    background-color: #136F63;
+}
+
+/* == sous titre == */
+section h2{
+    color : #b5c0d0;
+    margin-bottom: 0.2em; 
+    padding-left: 5%;
+}
+
+
+/* == à propos == */
+.intro{
+    margin-top: 0;
+    margin-left: 5%;
+}
+
+/* === section === */
+section{
+    padding: 10px;
+}
+
+/* == articles== */
+article{
+    border: 1px solid rgb(204, 203, 203);
+    border-radius: 5px;
+    margin: 20px;
+    padding: 10px;
+}
+
+article p {
+    margin: 0.8em 0;
+    padding-left: 5%;
+}
+
+article h3 {
+    margin-left: 5%;
+}
+
+article a {
+    display: inline-block;
+    padding: 8px 12px;
+    background-color: black;
+    color: white;
+    border-radius: 5px;
+    transition: 0.3s;
+}
+
+.date{
+    color: rgb(61, 144, 167);
+}
+
+/*== Footer ==*/
+footer {
+    text-align: center;
+    font-size: 0.9em;
+    color: #666;
+    padding: 15px 0;
+    margin-top: 40px;
+    border-top: 1px solid #ccc;
+}
+
+/*== Input ==*/
+input{
+    border-radius: 5px;
+    width: min(600px, 100%);
+    border: 1px solid #7ba1bf;
+    background-color: #88a4ba;
+    padding: 5px;
+    transition: 0.5s;
+}
+
+input::placeholder{
+    color: rgba(66, 60, 60, 0.671);
+}
+
+input:focus::placeholder {
+    color: transparent;
+}
+
+input:focus {
+    outline: none;
+    border: none;
+    box-shadow: inset 1px 1px 10px 1px rgba(0, 0, 0, 0.275);
+    background-color: #d7ddfd;
+    box-sizing: border-box;
+}
+
+input:hover:not(:focus) {
+    background-color: #647888;
+}
+
+/* == Connexion == */
+
+#email{
+    width: min(300px, 100%);
+}
+
+#password{
+    width: min(300px, 100%);
+}
+
+#password-forgotten{
+    padding: 5px;
+    color: #f84e00;
+    text-decoration: none;
+    padding-left: 20px;
+    transition: 0.2s;
+}
+
+#password-forgotten:hover{
+    color: white;
+    background-color: transparent;
+    padding-left: 25px;
+}
+
+/* == Button == */
+/* conteneur dédié aux boutons */
+.actions {
+    display: flex;
+    flex-wrap: wrap; /* Autorise le retour à la ligne */
+    gap: 10px;
+    padding: 10px;
+}
+
+button{
+    display: inline-block;
+    margin: 0;
+    padding: 10px 16px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    background:#136F63;
+    color: #fff;
+    transition: 0.5s;
+}
+
+button:hover{
+    background-color: black;
+}
+
+.button--reset {
+    background-color: #ff0808;
+    color: white;
+}
+
+/*======== create-article ========*/
+/*== form ==*/
+form{
+    margin: 20px auto;
+    background-color: #1e2533;
+    box-shadow: 0 12px 10px -10px #141922;
+    border-radius: 8px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 10px;
+    width: 100%;
+}
+
+.form-group label {
+    margin-bottom: 5px;
+    margin-left: 3px;
+}
+
+.form-group textarea {
+    width: 100%;
+    padding: 10px;
+    max-width: 100%;
+    min-height: 200px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    box-sizing: border-box;
+    border: 1px solid #7ba1bf;
+    background-color: #88a4ba;
+}
+
+.form-group textarea:focus {
+    outline: none;
+    border: none;
+    box-shadow: inset 1px 1px 10px 1px rgba(0, 0, 0, 0.275);
+    background-color: #d7ddfd;
+    box-sizing: border-box;
+}
+
+.form-group textarea:focus::placeholder{
+    color: transparent;
+}
+.form-group textarea::placeholder{
+    color: rgba(66, 60, 60, 0.671);
+}
+
+label {
+    color: rgb(255, 255, 255);
+    text-align: left;
+}
+
+/*======== article ========*/
+.subtitle{
+    margin-left: 5px;
+    color: white;
+}
+.article-content{
+    color: white;
+    padding-top: 5px;
+}

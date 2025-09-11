@@ -4,79 +4,241 @@
 body {
     margin: 0;
     min-height: 100vh;
-    background:
-    radial-gradient(circle at 20% 30%, #8B8E8D, transparent 70%),
-    radial-gradient(circle at 80% 20%, #90bac2, transparent 70%),
-    radial-gradient(circle at 70% 80%, #d5b4d9, transparent 70%),
-    linear-gradient(180deg, #cf6198 0%, #a9b594 20%, #62714a 40%, #7e7a7a 100%);
-    background-color: #20283857;
     color: #fff;
+    position: relative;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI","Helvetica Neue", Arial, sans-serif;
 }
 
+body::before {
+    content: "";
+    position: fixed;
+    top: 0; left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-image: url("./src/city-dawn.png");
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+    z-index: -1;
+    pointer-events: none;
+}
+
+
+.search {
+    position: relative;
+    display: inline-block;
+    transition: all 1s ease-out;
+}
+
+#search-input{
+    border-radius: 40px;
+    width: 400px;
+    height: 50px;
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.3);
+    backdrop-filter: blur(20px);
+    font-size: 1rem;
+    color: #222;
+    transition: all 0.5s ease-out;
+
+    padding-left: 44px;
+    position: relative;
+}
+
+#search-input:focus {
+    width: 600px;
+    outline: none;
+    background: rgba(255, 255, 255, 0.578);
+    border: 2px solid rgba(255, 255, 255, 0.224);
+}
+
+#search-placeholder{
+    position: absolute;
+    top: 50%;
+    left: 50px;
+    right: 12px;
+    transform: translateY(-50%);
+    color: rgba(44,40,40,0.7);
+    pointer-events: none;
+
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+
+    transition: opacity .25s ease;
+}
+
+#search-input:focus + #search-placeholder {
+    opacity: 0;
+}
+
+#search-input:focus + #search-placeholder,
+#search-input:not(:placeholder-shown) + #search-placeholder {
+    opacity: 0;
+}
+
+.search svg{
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 30px;
+    height: 30px;
+
+    z-index: 2;
+    pointer-events: none;
+    transition: color 0.5s ease;
+}
+
+.search:hover svg {
+    color: rgb(236, 57, 107);
+}
+
+.search:focus-within svg {
+    color: rgb(236, 57, 107);
+}
+
+#search-input:hover {
+    width: 600px;
+    outline: none;
+}
 /* Sidebar fixe à gauche */
 :root { --sidebar-w: 150px; }
 
 .side-bar {
     position: fixed;
-    top: 50%;
+    top: 40%;
     left: 2%;
-    transform: translateY(-50%); /* décale de la moitié de sa hauteur */
     padding: 10px;
-    background: green;
-    border-right: 1px solid blue;
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.3);
     border-radius: 50px;
+    width: 75px;
+    display: flex;
+    flex-direction: column;
+    gap: 50px;
+    padding: 10px;
+    box-sizing: border-box;
+    overflow: visible;
+    transition: all 0.5s ease-out;
+    backdrop-filter: blur(20px);
+}
+
+.side-bar:hover{
+    background: rgba(255, 255, 255, 0.852);
+    border: 2px solid rgba(255, 255, 255, 0.224);
+    backdrop-filter: blur(2px);
+}
+
+.side-bar:hover{
+    background: rgba(255, 255, 255, 0.578);
+    border: 2px solid rgba(255, 255, 255, 0.224);
+}
+
+.side-bar:hover a{
+    background:  rgb(219, 54, 101);
+    border: 2px solid rgba(255, 255, 255, 0.224);
 }
 
 .side-bar a {
-    display: block;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     color: #fff;
     text-decoration: none;
     margin-bottom: 15px;
     margin-top: 15px;
-    background-color: rgb(120, 204, 138);
+    background: rgba(255, 255, 255, 0.3);
+    border: 2px solid rgba(255, 255, 255, 0.1);
     border-radius: 50px;
-    width: 40px;      /* largeur du cercle */
-    height: 40px;
+    width: 50px;
+    height: 50px;
     padding: 10px;
+    transition: all 0.5s ease-out;
+}
+
+.side-bar a svg {
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+    transition: all 0.5s ease-out;
 }
 
 .side-bar a:hover{
-    background-color: rgb(160, 35, 35);
-    box-shadow: none;
+    background-color: rgb(255, 255, 255);
+    box-shadow: 0px 0px 2px rgb(255, 255, 255);
+    width: 100px;
+}
+
+.side-bar a:hover svg {
+    color: rgb(236, 57, 107);
+    filter: drop-shadow(2px 2px 5px pink);
 }
 
 /* On décale tout le contenu à droite de la sidebar */
 .content {
     margin-left: var(--sidebar-w);
     margin-right:6%;
-    background: rgba(255,255,255,.08);
     padding: 16px;
-    border-radius: 12px;
     margin-bottom: 16px;
 }
 
-main{
+
+.container-sub-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    grid-auto-rows: 250px;
+    gap: 16px;
+    padding: 16px;
+}
+
+.sub-content {
+    font-family: 'Courier New', Courier, monospace;
     display: flex;
-    flex-wrap: wrap;        /* permet le retour à la ligne */
-    gap: 20px;
-}
-
-.sub-content{
-    background: rgba(194, 24, 24, 0.648);
-    border-radius: 12px;
-    margin-bottom: 16px;
-    flex: 0 0 200px;         /* grandit/rétrécit, largeur min = 200px */
+    flex-direction: column;
+    gap: 8px;
     padding: 18px;
-    box-sizing: border-box;
-    font-size: 30px;
-    width: 200px;
+
+    border-radius: 5px;
+    background: rgba(255, 255, 255, 0.208);
+    backdrop-filter: blur(20px);
+    border: 2px solid rgba(255, 255, 255, 0.16);
+
+    position: relative;
+    transition: all 0.5s ease-out;
+
+    overflow: hidden;
+    overflow-wrap: break-word;
 }
 
-.sub-content h2{
-    font-size: 15px;
+.container-sub-content:hover .sub-content {
+    background:  rgba(219, 54, 101, 0.301);;
+    color:  rgb(255, 255, 255);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.18);
+    backdrop-filter: blur(20px);
+}
+/* Ici on ne change pas la grille, on scale l’élément */
+.container-sub-content .sub-content:hover {
+    background:  rgb(255, 255, 255);
+    color:  rgb(219, 54, 101);
+    transform: scale(1.5);
+    box-shadow: 0px 5px 30px rgb(80, 2, 2);
+    z-index: 1;
 }
 
-/* Démo visuelle */
+.sub-content h2 {
+    font-size: 1.1rem;
+}
+
+.sub-content p {
+    display: -webkit-box;
+    -webkit-line-clamp: 7;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+
+
 header {
     background: rgba(255,255,255,.08);
     padding: 2px;
@@ -84,11 +246,19 @@ header {
     border-radius: 12px;
     margin-bottom: 16px;
     display: flex;
-    justify-content: space-between; /* espace max entre les 2 blocs */
-    align-items: center;             /* aligne verticalement */
+    justify-content: space-between;
+    align-items: center;
     padding: 0 20px;
+    backdrop-filter: blur(20px);
 }
 
+
+section {
+    text-align:center;
+    font-size:.9em; color:#ccc;
+    padding: 15px 0; margin-top: 40px;
+    border-top: 1px solid #ccc4;
+}
 
 footer {
     text-align:center;

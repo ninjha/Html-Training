@@ -1,0 +1,24 @@
+.carre {
+    background: black;
+    width: 120px;              /* la sidebar/le carré reste fixe */
+    display: flex;
+    flex-direction: column;    /* pile les cercles verticalement */
+    gap: 50px;
+    padding: 10px;
+    box-sizing: border-box;
+    overflow: visible;         /* autorise le cercle à dépasser au hover */
+}
+
+.cercle {
+    width: 100px;
+    height: 100px;
+    background: rgb(167, 49, 49);
+    border-radius: 50%;
+    transition: transform .3s;
+    transform-origin: center;  /* grossit depuis le centre */
+    will-change: transform;    /* (perf) */
+}
+
+.cercle:hover {
+  transform: scale(1.1);       /* grossit visuellement, sans pousser le parent */
+}
